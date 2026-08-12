@@ -7,31 +7,29 @@ include('func.php');
 include('newfunc.php');
 include_once('include/config.php');
 
-?>
-<!DOCTYPE html>
 
 
-  $pid = $_SESSION['pid'];
-  $username = $_SESSION['username'];
-  $email = $_SESSION['email'];
-  $fname = $_SESSION['fname'];
-  $gender = $_SESSION['gender'];
-  $lname = $_SESSION['lname'];
-  $contact = $_SESSION['contact'];
+  $pid = $_SESSION['pid'] ?? '';
+  $username = $_SESSION['username'] ?? '';
+  $email = $_SESSION['email'] ?? '';
+  $fname = $_SESSION['fname'] ?? '';
+  $gender = $_SESSION['gender'] ?? '';
+  $lname = $_SESSION['lname'] ?? '';
+  $contact = $_SESSION['contact'] ?? '';
 
 
 
 if(isset($_POST['app-submit']))
 {
-  $pid = $_SESSION['pid'];
-  $username = $_SESSION['username'];
-  $email = $_SESSION['email'];
-  $fname = $_SESSION['fname'];
-  $lname = $_SESSION['lname'];
-  $gender = $_SESSION['gender'];
-  $contact = $_SESSION['contact'];
+  $pid = $_SESSION['pid'] ?? '';
+  $username = $_SESSION['username'] ?? '';
+  $email = $_SESSION['email'] ?? '';
+  $fname = $_SESSION['fname'] ?? '';
+  $lname = $_SESSION['lname'] ?? '';
+  $gender = $_SESSION['gender'] ?? '';
+  $contact = $_SESSION['contact'] ?? '';
   $doctor=$_POST['doctor'];
-  $email=$_SESSION['email'];
+  $email=$_SESSION['email'] ?? '';
   # $fees=$_POST['fees'];
   $docFees=$_POST['docFees'];
 
@@ -87,7 +85,7 @@ if(isset($_GET['cancel']))
 
 function generate_bill(){
   include_once('include/config.php');
-  $pid = $_SESSION['pid'];
+  $pid = $_SESSION['pid'] ?? '';
   $output='';
   $query=mysqli_query($con,"select p.pid,p.ID,p.fname,p.lname,p.doctor,p.appdate,p.apptime,p.disease,p.allergy,p.prescription,a.docFees from prestb p inner join appointmenttb a on p.ID=a.ID and p.pid = '$pid' and p.ID = '".$_GET['ID']."'");
   while($row = mysqli_fetch_array($query)){
@@ -157,6 +155,7 @@ function get_specs(){
 }
 
 ?>
+<!DOCTYPE html>
 <html lang="en">
   <head>
 
