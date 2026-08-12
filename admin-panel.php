@@ -1,8 +1,14 @@
-<!DOCTYPE html>
-<?php 
-include('func.php');  
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+include('func.php');
 include('newfunc.php');
 include_once('include/config.php');
+
+?>
+<!DOCTYPE html>
 
 
   $pid = $_SESSION['pid'];

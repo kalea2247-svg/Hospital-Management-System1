@@ -29,5 +29,3 @@ if (!mysqli_real_connect(
 )) {
     die("Failed to connect to MySQL: " . mysqli_connect_error());
 }
-
-?>

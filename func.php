@@ -1,5 +1,9 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+include('include/config.php');
 include_once('include/config.php');
 if(isset($_POST['patsub'])){
 	$email=$_POST['email'];
