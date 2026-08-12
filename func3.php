@@ -1,6 +1,6 @@
 <?php
-include('include/config.php');
 session_start();
+include('include/config.php');
 // include_once('include/config.php');
 if(isset($_POST['adsub'])){
 	$username=$_POST['username1'];
