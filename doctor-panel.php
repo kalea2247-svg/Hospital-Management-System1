@@ -1,37 +1,38 @@
-<!DOCTYPE html>
-<?php 
-include('func1.php');
-include_once('include/config.php');
-$doctor = $_SESSION['dname'];
-if(isset($_GET['cancel']))
-  {
-    $query=mysqli_query($con,"update appointmenttb set doctorStatus='0' where ID = '".$_GET['ID']."'");
-    if($query)
-    {
-      echo "<script>alert('Your appointment successfully cancelled');</script>";
+<?php
+// Start the session only if it has not already been started.
+// func1.php may also load the session, so this prevents duplicate session_start() warnings.
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+require_once __DIR__ . '/include/config.php';
+require_once __DIR__ . '/func1.php';
+
+// Doctor login/session guard.
+$doctor = $_SESSION['dname'] ?? '';
+
+if ($doctor === '') {
+    header('Location: index.php');
+    exit;
+}
+
+if (isset($_GET['cancel'], $_GET['ID'])) {
+    $appointmentId = (int) $_GET['ID'];
+
+    $stmt = mysqli_prepare(
+        $con,
+        "UPDATE appointmenttb SET doctorStatus='0' WHERE ID=?"
+    );
+
+    if ($stmt) {
+        mysqli_stmt_bind_param($stmt, 'i', $appointmentId);
+        mysqli_stmt_execute($stmt);
+        mysqli_stmt_close($stmt);
     }
-  }
 
-  // if(isset($_GET['prescribe'])){
-    
-  //   $pid = $_GET['pid'];
-  //   $ID = $_GET['ID'];
-  //   $appdate = $_GET['appdate'];
-  //   $apptime = $_GET['apptime'];
-  //   $disease = $_GET['disease'];
-  //   $allergy = $_GET['allergy'];
-  //   $prescription = $_GET['prescription'];
-  //   $query=mysqli_query($con,"insert into prestb(doctor,pid,ID,appdate,apptime,disease,allergy,prescription) values ('$doctor',$pid,$ID,'$appdate','$apptime','$disease','$allergy','$prescription');");
-  //   if($query)
-  //   {
-  //     echo "<script>alert('Prescribed successfully!');</script>";
-  //   }
-  //   else{
-  //     echo "<script>alert('Unable to process your request. Try again!');</script>";
-  //   }
-  // }
-
-
+    echo "<script>alert('Your appointment successfully cancelled'); window.location.href='doctor-panel.php';</script>";
+    exit;
+}
 ?>
 <html lang="en">
   <head>
@@ -101,7 +102,7 @@ if(isset($_GET['cancel']))
   </style>
   <body style="padding-top:50px;">
    <div class="container-fluid" style="margin-top:50px;">
-    <h3 style = "margin-left: 40%; padding-bottom: 20px;font-family:'IBM Plex Sans', sans-serif;"> Welcome &nbsp<?php echo $_SESSION['dname'] ?>  </h3>
+    <h3 style = "margin-left: 40%; padding-bottom: 20px;font-family:'IBM Plex Sans', sans-serif;"> Welcome &nbsp<?php echo htmlspecialchars($doctor, ENT_QUOTES, 'UTF-8'); ?>  </h3>
     <div class="row">
   <div class="col-md-4" style="max-width:18%;margin-top: 3%;">
     <div class="list-group" id="list-tab" role="tablist">
@@ -179,9 +180,7 @@ if(isset($_GET['cancel']))
                 </thead>
                 <tbody>
                   <?php 
-                    include_once('include/config.php');
-                    global $con;
-                    $dname = $_SESSION['dname'];
+                    $dname = $doctor;
                     $query = "select pid,ID,fname,lname,gender,email,contact,appdate,apptime,userStatus,doctorStatus from appointmenttb where doctor='$dname';";
                     $result = mysqli_query($con,$query);
                     while ($row = mysqli_fetch_array($result)){
@@ -272,8 +271,6 @@ if(isset($_GET['cancel']))
                 <tbody>
                   <?php 
 
-                    include_once('include/config.php');
-                    global $con;
 
                     $query = "select pid,fname,lname,ID,appdate,apptime,disease,allergy,prescription from prestb where doctor='$doctor';";
                     
@@ -325,8 +322,6 @@ if(isset($_GET['cancel']))
                 <tbody>
                   <?php 
 
-                    include_once('include/config.php');
-                    global $con;
 
                     $query = "select * from appointmenttb;";
                     $result = mysqli_query($con,$query);
