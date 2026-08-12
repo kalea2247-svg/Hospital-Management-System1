@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <?php 
-include('func1.php');
+
 $doctor = $_SESSION['dname'];
 if(isset($_GET['cancel']))
   {
