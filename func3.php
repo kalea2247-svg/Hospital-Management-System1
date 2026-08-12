@@ -1,6 +1,7 @@
 <?php
+include('include/config.php');
 session_start();
-$con=mysqli_connect("localhost","root","","myhmsdb");
+// include_once('include/config.php');
 if(isset($_POST['adsub'])){
 	$username=$_POST['username1'];
 	$password=$_POST['password2'];

@@ -1,5 +1,5 @@
 <?php 
-$con=mysqli_connect("localhost","root","","myhmsdb");
+include_once('include/config.php');
 if(isset($_POST['btnSubmit']))
 {
 	$name = $_POST['txtName'];
