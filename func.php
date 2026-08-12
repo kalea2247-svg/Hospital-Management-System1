@@ -3,8 +3,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-include('include/config.php');
-include_once('include/config.php');
+require_once __DIR__ . '/include/config.php';
 if(isset($_POST['patsub'])){
 	$email=$_POST['email'];
 	$password=$_POST['password2'];
@@ -21,7 +20,8 @@ if(isset($_POST['patsub'])){
       $_SESSION['contact'] = $row['contact'];
       $_SESSION['email'] = $row['email'];
     }
-		header("Location:admin-panel.php");
+		header("Location: admin-panel.php");
+        exit;
 	}
   else {
     echo("<script>alert('Invalid Username or Password. Try Again!');
@@ -37,24 +37,29 @@ if(isset($_POST['update_data']))
 	$query="update appointmenttb set payment='$status' where contact='$contact';";
 	$result=mysqli_query($con,$query);
 	if($result)
-		header("Location:updated.php");
+		header("Location: updated.php");
+        exit;
 }
 
 
 
 
-// function display_docs()
-// {
-// 	global $con;
-// 	$query="select * from doctb";
-// 	$result=mysqli_query($con,$query);
-// 	while($row=mysqli_fetch_array($result))
-// 	{
-// 		$name=$row['name'];
-//     $cost=$row['docFees'];
-// 		echo '<option value="'.$name.'" data-price="' .$cost. '" >'.$name.'</option>';
-// 	}
-// }
+function display_docs()
+{
+    global $con;
+
+    $query = "SELECT * FROM doctb";
+    $result = mysqli_query($con, $query);
+
+    if ($result) {
+        while ($row = mysqli_fetch_assoc($result)) {
+            $name = htmlspecialchars($row['name'] ?? '', ENT_QUOTES, 'UTF-8');
+            $cost = htmlspecialchars($row['docFees'] ?? '', ENT_QUOTES, 'UTF-8');
+
+            echo '<option value="' . $name . '" data-price="' . $cost . '">' . $name . '</option>';
+        }
+    }
+}
 
 if(isset($_POST['doc_sub']))
 {
@@ -65,7 +70,8 @@ if(isset($_POST['doc_sub']))
 	$query="insert into doctb(username,password,email,docFees)values('$doctor','$dpassword','$demail','$docFees')";
 	$result=mysqli_query($con,$query);
 	if($result)
-		header("Location:adddoc.php");
+		header("Location: adddoc.php");
+        exit;
 }
 function display_admin_panel(){
 	echo '<!DOCTYPE html>
